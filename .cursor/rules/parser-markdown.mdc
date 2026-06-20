@@ -1,0 +1,13 @@
+---
+description: Parser and Markdown conventions
+globs: packages/parser/**
+alwaysApply: false
+---
+
+# Parser / Markdown
+
+- Follow convention v0.3 in docs/REQUISITOS.md.
+- Every new parse/write behavior needs a fixture in `packages/parser/fixtures/`.
+- Sub-notes: indented lines without checkbox under a task (DEC-024).
+- Lousa C blocks serialize to `- [ ]` lines with `#projeto/slug` and `^task-id` (DEC-026).
+- Preserve unrelated daily note content on write (RF-05.3).

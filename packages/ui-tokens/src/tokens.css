@@ -1,0 +1,23 @@
+:root {
+  --bg-app: #0d0d0f;
+  --bg-sidebar: #131316;
+  --bg-surface: #1a1a1f;
+  --bg-elevated: #222228;
+  --bg-canvas: #0f0f12;
+  --border-subtle: #2a2a32;
+  --text-primary: #ededef;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --text-accent: #818cf8;
+  --accent: #6366f1;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --sidebar-width: 240px;
+  --panel-width: 280px;
+  --titlebar-height: 40px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --font-ui: "Inter Tight", "Segoe UI", system-ui, sans-serif;
+}

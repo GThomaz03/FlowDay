@@ -1,0 +1,12 @@
+---
+description: Tauri React desktop app patterns
+globs: apps/desktop/**
+alwaysApply: false
+---
+
+# Tauri + React
+
+- Keep Rust commands thin; business logic lives in `@flowday/core` (TypeScript).
+- UI state via hooks/stores; vault operations via core services invoked from Tauri commands or plugin-fs.
+- Design tokens from `@flowday/ui-tokens`; dark theme only in MVP.
+- Mark task done in Hoje, Detalhe, painel — never in Lousa (DEC-027).

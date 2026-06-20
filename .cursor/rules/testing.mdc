@@ -1,0 +1,11 @@
+---
+description: Test conventions
+globs: "**/*.test.ts"
+alwaysApply: false
+---
+
+# Testing
+
+- Use Vitest; structure tests as Arrange / Act / Assert.
+- Prefer fixtures from `packages/parser/fixtures/` over inline strings when testing Markdown.
+- Test edge cases: rollover dedup, sub-notes, atomic write failure, round-trip Lousa blocks.

@@ -1,0 +1,13 @@
+---
+description: FlowDay architecture layers and invariants
+alwaysApply: true
+---
+
+# FlowDay Architecture
+
+- Obsidian vault `.md` files are the source of truth (DEC-001).
+- `.flowday/` stores cache and config only — never duplicate task content outside dailies.
+- Layer order: `@flowday/parser` (pure Markdown) → `@flowday/core` (vault domain) → `apps/desktop` (Tauri + React UI).
+- UI must not import parser directly; use `@flowday/core` services and hooks.
+- All vault writes go through safe-write (temp + rename + `.bak`).
+- No separate database for note content.

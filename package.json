@@ -1,0 +1,25 @@
+{
+  "name": "flowday",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "lint": "eslint packages apps/desktop/src",
+    "typecheck": "tsc --build",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "dev": "npm run dev -w @flowday/desktop",
+    "parse": "npm run parse -w @flowday/parser",
+    "sync": "npm run sync -w @flowday/core"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "eslint": "^9.28.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.33.0"
+  }
+}

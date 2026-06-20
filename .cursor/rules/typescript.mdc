@@ -1,0 +1,12 @@
+---
+description: TypeScript standards for FlowDay
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# TypeScript
+
+- Enable strict mode; avoid `any` and `@ts-ignore`.
+- Prefer named exports over default exports.
+- Use `import type` for type-only imports.
+- Match existing naming: PascalCase components, camelCase functions, kebab-case file names for non-components.

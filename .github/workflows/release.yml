@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci
+      - run: npm test
+      - run: npm run build -w @flowday/desktop
+      - name: Package portable ZIP
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          $bundleDir = "apps/desktop/src-tauri/target/release/bundle"
+          if (Test-Path "$bundleDir/nsis") {
+            Compress-Archive -Path "$bundleDir/nsis/*" -DestinationPath "FlowDay-$version-windows-portable.zip"
+          } elseif (Test-Path "$bundleDir/app") {
+            Compress-Archive -Path "$bundleDir/app/*" -DestinationPath "FlowDay-$version-windows-portable.zip"
+          }
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            FlowDay-*-windows-portable.zip
+            apps/desktop/src-tauri/target/release/bundle/nsis/*.exe
